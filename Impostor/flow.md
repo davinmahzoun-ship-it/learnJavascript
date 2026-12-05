@@ -37,7 +37,7 @@ Note: This will run itself untill everyone has gave one adjective and will then 
 ## Vote Event
 1. Reveal-word-event (Server) while the chat-event is also running.
 2. Every client.
-3. Every client will get the oppertunity to vote, and when a client does vote the notice-event will log it.
+3. Every client will get the opportunity to vote, and when a client does vote the notice-event will log it.
 Note: Runs the end-game-event after everyone has voted.
 
 ## End-Game Event

@@ -21,24 +21,39 @@ function print(message) {
     readline.cursorTo(process.stdout, 0);    // move cursor to the start
     console.log(message);                    // print the message
     rl.prompt(true);                         // redraw prompt + what they'd typed
-}
+};
+// The admin should be able to send the /startGame event
+// Others should not
 
 ImpostorChannel.subscribe(async (status, error) => {
     if (status === "SUBSCRIBED") {
         console.log("You have joined the game!");
-        ImpostorChannel.on('broadcast', { event: "serverMessage" }, async (payload) => {
-            print(payload.payload.message)
+        ImpostorChannel.on('broadcast', { event: "NoticeEvent" }, async (payload) => {
+            print(payload.payload);
         });
         rl.question('Please enter a name here > ', async (name) => {
-            await ImpostorChannel.send({
-                type: "broadcast",
-                event: "intro",
-                payload: { name: name }
+            await sendJoinedEvent(name);
+            // rl.close();
+            rl.question('uuuuuuuuuuuuhhhhh idk just start the game > ', async (command) => {
+                if (command == "/startGame") {
+                    // I think we should setup the chat system first, from Chat.js
+                } else {
+                    console.log("You Cannot Send Messages Before The Game Starts");
+                }
             });
         });
 
+        console.log("here")
     } else {
         console.log(error);
         console.log("An Error Has Occurred! Please Read Above!");
     };
 });
+
+async function sendJoinedEvent(nameOfPlr) {
+    await ImpostorChannel.send({
+        type: "broadcast",
+        event: "JoinedEvent",
+        payload: { name: nameOfPlr }
+    });
+};

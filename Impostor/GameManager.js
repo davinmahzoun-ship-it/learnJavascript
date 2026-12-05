@@ -6,23 +6,25 @@ function PickRandomItem(number, array) {
 const Words = [
     "Pizza", "Beach", "Guitar", "Elephant", "Volcano",
     "Library", "Rocket", "Snowman", "Pirate", "Rainbow",
-    "Javascript", "Friends", "Culture"
+    "Javascript", "Friends", "Culture", "Candy"
 ];
 
-let totalVotes = 0
+let totalVotes = 0;
 
-impostor = null
+impostor = null;
 
 const amountOfWords = Words.length;
 
 const PlayersJoined = {};
 let word;
 
-/* 
+/*
+serverImposter = superAdmin
+Bob = admin
 const PlayersJoined = {
     Bob: {
         Imposter: null,
-        Admin: null,
+        Admin: true,
         Votes: 0
     },
     Cob: {

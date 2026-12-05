@@ -56,7 +56,7 @@ function addPlayer(PlayerName) {,
 2. Every change (step-wise upload)
 Under side bar source control tab, add, commit & sync the change
 
-3. To download each step
+3. To download each step, run
 `git pull`
 
 ## Shortcuts

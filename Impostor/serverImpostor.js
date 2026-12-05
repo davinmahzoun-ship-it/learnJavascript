@@ -7,6 +7,8 @@ const supabase = supabaseJs.createClient(SBURL, SBKEY);
 
 const ImpostorChannel = supabase.channel("Impostors");
 
+const GameManager = require("./GameManager.js");
+
 //  event: "introduction" -> Inform everyone,
 //  event: "hint"
 // Client A -> intro event -> Server
@@ -15,12 +17,9 @@ const ImpostorChannel = supabase.channel("Impostors");
 ImpostorChannel.subscribe(async (status, error) => {
     if (status === "SUBSCRIBED") {
         console.log("Game Server Started 🎮!");
-        ImpostorChannel.on('broadcast', { event: "intro" }, async (payload) => {
-            await ImpostorChannel.send({
-                type: "broadcast",
-                event: "serverMessage",
-                payload: { message: payload.payload.name + " has joined the game! 🎮" }
-            });
+        ImpostorChannel.on('broadcast', { event: "JoinedEvent" }, async (payload) => {
+            GameManager.addPlayer(payload.payload.name);
+            sendNoticeEvent(payload.payload.name + " Has Joined The Game! 🕹️")
         });
 
     } else {
@@ -31,4 +30,12 @@ ImpostorChannel.subscribe(async (status, error) => {
 
 // Magazine Publication
 // release
-// announcement 
+// announcement
+
+async function sendNoticeEvent(message) {
+    await ImpostorChannel.send({
+        type: "broadcast",
+        event: "NoticeEvent",
+        payload: "Server Message: " + message
+    });
+};
