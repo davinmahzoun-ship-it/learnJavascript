@@ -6,7 +6,8 @@ function PickRandomItem(number, array) {
 const Words = [
     "Pizza", "Beach", "Guitar", "Elephant", "Volcano",
     "Library", "Rocket", "Snowman", "Pirate", "Rainbow",
-    "Javascript", "Friends", "Culture", "Candy"
+    "Javascript", "Friends", "Culture", "Candy", "Painting",
+    "Country"
 ];
 
 let totalVotes = 0;
@@ -68,11 +69,11 @@ let playerNames;
 
 function startGame(fixedImpostor) {
     playerNames = GetPlayerNames();
-    const amountOfPlayers = playerNames.length
+    const amountOfPlayers = playerNames.length;
     if (amountOfPlayers < 3) {
         console.log("There Are Not Enough Players To Start The Game!");
     } else if (amountOfPlayers >= 3) {
-        word = PickRandomItem(amountOfWords, Words)
+        word = PickRandomItem(amountOfWords, Words);
         let ImpostorName
         if (fixedImpostor == undefined) {
             ImpostorName = PickRandomItem(amountOfPlayers, playerNames);

@@ -16,14 +16,12 @@ const rl = readline.createInterface({
   output: process.stdout
 });
 
-<<<<<<< HEAD
-=======
 const code = "legoStrechband12345"
 
 
 rl.question('Enter The Code To Enter The Conversation > ', (Input) => {
   if (Input === code) {
-    rl.question('Set Your Name Here > ', (Name) => {
+    rl.question('Set Your Name Here > ', (Name) => { //
       name = Name;
       nameColor = GetRandomColor();
       D_Channel.subscribe(async (status) => {
@@ -39,33 +37,17 @@ rl.question('Enter The Code To Enter The Conversation > ', (Input) => {
           askMessage();
         };
       });
-    });
+    }); //
   } else {
     console.log(chalk.bold.red("Nice try 👀! But The Code Was Incorrect"));
     rl.close();
   };
 });
 
->>>>>>> 25a5bac0a6d39e45aab8d196b6aeb44ac4e8b48b
 const messageArray = [
 
 ];
 
-<<<<<<< HEAD
-function askMessage() {
-  rl.question(name + ' > ', async (message) => {
-    await D_Channel.send({
-      type: "broadcast",
-      event: "message",
-      payload: { name: name, message: message },
-    });
-    messageArray.push({ name: name, message: message });
-    console.clear();
-    printAllMessages();
-    askMessage()
-  });
-}
-=======
 //const variable here (colour)
 
 function GetRandomColor() {
@@ -97,7 +79,6 @@ function askMessage() {
     askMessage();
   });
 };
->>>>>>> 25a5bac0a6d39e45aab8d196b6aeb44ac4e8b48b
 
 /*
 [
@@ -109,21 +90,11 @@ function askMessage() {
 // Sender > Message
 function printAllMessages() {
   for (let Text of messageArray) {
-<<<<<<< HEAD
-    console.log(Text.name + " : " + Text.message);
-=======
     printMessage(Text);
->>>>>>> 25a5bac0a6d39e45aab8d196b6aeb44ac4e8b48b
   };
 };
 
 
-<<<<<<< HEAD
-let name = "";
-
-rl.question('Set Your Name Here > ', (Name) => {
-  name = Name;
-=======
 
 let name = "";
 let nameColor = "";
@@ -131,7 +102,6 @@ let nameColor = "";
 rl.question('Set Your Name Here > ', (Name) => {
   name = Name;
   nameColor = GetRandomColor();
->>>>>>> 25a5bac0a6d39e45aab8d196b6aeb44ac4e8b48b
   D_Channel.subscribe(async (status) => {
     if (status === "SUBSCRIBED") {
       console.log("Subscribed to davin.");
@@ -143,11 +113,7 @@ rl.question('Set Your Name Here > ', (Name) => {
         rl.prompt(true); // "Davin 2 > I am" reappears
 
       });
-<<<<<<< HEAD
-      askMessage()
-=======
       askMessage();
->>>>>>> 25a5bac0a6d39e45aab8d196b6aeb44ac4e8b48b
     };
   });
 });
@@ -159,13 +125,9 @@ rl.question('Set Your Name Here > ', (Name) => {
 // Davin 1 > Hello?
 // Davin 2 >
 
-<<<<<<< HEAD
-// Ask the user's name and save it in a variable
-=======
 // Ask the user's name and save it in a variable
 
 //multiple channels based in code
 
 // \U Hello there? -> HELLO THERE?
 // :) :( -> 
->>>>>>> 25a5bac0a6d39e45aab8d196b6aeb44ac4e8b48b
