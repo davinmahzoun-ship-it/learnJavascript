@@ -19,7 +19,12 @@ ImpostorChannel.subscribe(async (status, error) => {
         console.log("Game Server Started 🎮!");
         ImpostorChannel.on('broadcast', { event: "JoinedEvent" }, async (payload) => {
             GameManager.addPlayer(payload.payload.name);
-            sendNoticeEvent(payload.payload.name + " Has Joined The Game! 🕹️")
+            sendNoticeEvent("Server : " + payload.payload.name + " Has Joined The Game! 🕹️")
+        });
+
+        ImpostorChannel.on('broadcast', { event: "MessageEvent" }, async (payload) => {
+            const { plrName, message } = payload.payload;
+            sendNoticeEvent(plrName + " : " + message);
         });
 
     } else {
@@ -36,6 +41,12 @@ async function sendNoticeEvent(message) {
     await ImpostorChannel.send({
         type: "broadcast",
         event: "NoticeEvent",
-        payload: "Server Message: " + message
+        payload: message
     });
 };
+
+// payload: "Davin : message"
+
+// What to continue:
+// 1. Validate the message in the server before sending it to everyone
+// 2. See if the message starts with a "/". If it does, process it, don't send a notice event with that text. /startGame

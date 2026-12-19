@@ -30,21 +30,17 @@ function print(message) {
 ImpostorChannel.subscribe(async (status, error) => {
     if (status === "SUBSCRIBED") {
         console.log("You have joined the game!");
+
+        // Listening to notice events
         ImpostorChannel.on('broadcast', { event: "NoticeEvent" }, async (payload) => {
             messageArray.push(payload.payload);
             printAllMessages();
         });
+
         rl.question('Please enter a name here > ', async (name) => {
             await sendJoinedEvent(name);
             plrName = name;
             askMessage();
-            rl.question('uuuuuuuuuuuuhhhhh idk just start the game > ', async (command) => {
-                if (command == "/startGame") {
-                    // I think we should setup the chat system first, from Chat.js
-                } else {
-                    console.log("You Cannot Send Messages Before The Game Starts");
-                };
-            });
         });
     } else {
         console.log(error);
@@ -74,8 +70,21 @@ function printAllMessages() {
 
 function askMessage() {
     rl.question(plrName + ' > ', async (message) => {
-        messageArray.push(plrName + " : " + message);
-        printAllMessages();
+        await ImpostorChannel.send({
+            type: "broadcast",
+            event: "MessageEvent",
+            payload: { plrName, message }
+        });
         askMessage();
     });
 };
+
+//Notice-event: Add new text to array, log array
+
+/*
+await D_Channel.send({
+    type: "broadcast",
+    event: "message",
+    payload: payload,
+});
+*/

@@ -24,7 +24,7 @@ serverImposter = superAdmin
 Bob = admin
 const PlayersJoined = {
     Bob: {
-        Imposter: null,
+        Imposter: true,
         Admin: true,
         Votes: 0
     },
